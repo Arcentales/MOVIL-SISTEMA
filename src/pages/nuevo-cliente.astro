@@ -1,0 +1,194 @@
+---
+import '../styles/global.css';
+---
+
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuevo Cliente | Registro de Clientes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-content container">
+      <a href="/" class="logo-container">
+        <div class="logo-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        </div>
+        <span class="logo-text">ClientPro</span>
+      </a>
+      <div class="nav-links">
+        <a href="/" class="btn btn-ghost">Cancelar</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container narrow">
+    <header class="page-header">
+      <h1 class="title">Nuevo Registro</h1>
+      <p class="subtitle">Ingresa la información detallada para dar de alta a un nuevo cliente.</p>
+    </header>
+
+    <div class="card">
+      <form id="registerForm">
+        <div class="input-group">
+          <label class="label" for="dni">Número de DNI / Identificación</label>
+          <input type="text" id="dni" class="input" placeholder="Ej: 70654321" required autocomplete="off" />
+        </div>
+
+        <div class="input-group">
+          <label class="label" for="nombre">Nombre Completo</label>
+          <input type="text" id="nombre" class="input" placeholder="Nombre y Apellidos" required autocomplete="off" />
+        </div>
+
+        <div class="input-group">
+          <label class="label" for="telefono">Teléfono</label>
+          <input type="tel" id="telefono" class="input" placeholder="Ej: 987654321" required autocomplete="off" />
+        </div>
+
+        <div class="input-group">
+          <label class="label" for="fecha">Fecha de Registro</label>
+          <input type="date" id="fecha" class="input" required />
+        </div>
+
+        <div class="input-group">
+          <label class="label" for="estado">Estado de Campaña</label>
+          <select id="estado" class="input select">
+            <option value="Sin campaña">Sin campaña (Pendiente)</option>
+            <option value="Atendido">Atendido (Completado)</option>
+            <option value="No quiere">No quiere (Rechazado)</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="saveBtn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+            Guardar Cliente
+          </button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <style>
+    .navbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--surface-border);
+      padding: 0.75rem 0;
+      margin-bottom: 3rem;
+    }
+
+    .nav-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      background: var(--primary);
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-text {
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: white;
+      letter-spacing: -0.01em;
+    }
+
+    .narrow {
+      max-width: 540px;
+    }
+
+    .page-header {
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: white;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+    }
+
+    .form-actions {
+      margin-top: 2rem;
+    }
+
+    .form-actions .btn {
+      width: 100%;
+    }
+
+    .select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 1.25em;
+    }
+  </style>
+
+  <script>
+    const form = document.getElementById('registerForm') as HTMLFormElement;
+    const btn = document.getElementById('saveBtn');
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const dni = (document.getElementById('dni') as HTMLInputElement).value;
+      const nombre = (document.getElementById('nombre') as HTMLInputElement).value;
+      const telefono = (document.getElementById('telefono') as HTMLInputElement).value;
+      const fecha = (document.getElementById('fecha') as HTMLInputElement).value;
+      const estado = (document.getElementById('estado') as HTMLSelectElement).value;
+
+      if (btn) {
+        btn.innerHTML = `<svg class="animate-spin" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="6"></line><line x1="12" y1="18" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="6" y2="12"></line><line x1="18" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line></svg> Guardando...`;
+        btn.style.opacity = '0.7';
+        btn.style.pointerEvents = 'none';
+      }
+      
+      const stored = localStorage.getItem('clients');
+      const clients = stored ? JSON.parse(stored) : [];
+      
+      const newClient = {
+        id: Date.now(),
+        dni,
+        nombre,
+        telefono,
+        fecha,
+        estado
+      };
+      
+      clients.push(newClient);
+      localStorage.setItem('clients', JSON.stringify(clients));
+
+      setTimeout(() => {
+        window.location.href = '/';
+      }, 600);
+    });
+  </script>
+</body>
+</html>
